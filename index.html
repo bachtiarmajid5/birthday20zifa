@@ -7,6 +7,11 @@
 <title>1 pesan baru ❤️</title>
 
 <style>
+
+/* =========================
+   RESET
+========================= */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -25,47 +30,18 @@ body {
 }
 
 /* =========================
-   HEADER
+   WALLPAPER TETAP DIAM
 ========================= */
 
-header {
-  position: sticky;
-  top: 0;
-  left: 0;
+#wallpaper {
+  position: fixed;
+  inset: 0;
+
   width: 100%;
-  height: 60px;
+  height: 100%;
 
-  background: #8d2f55;
-  color: white;
-
-  padding: 0 16px;
-  font-weight: 700;
-  font-size: 18px;
-
-  display: flex;
-  align-items: center;
-
-  z-index: 10;
-  box-shadow: 0 2px 8px #0002;
-}
-
-/* =========================
-   AREA CHAT + WALLPAPER
-========================= */
-
-#chat {
-  width: 100%;
-  max-width: 500px;
-  min-height: calc(100vh - 145px);
-
-  margin: 0 auto;
-  padding: 18px 12px 30px;
-
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-
-  /* WALLPAPER GELAP 50% */
+  z-index: 0;
+  pointer-events: none;
 
   background-image:
     linear-gradient(
@@ -77,7 +53,59 @@ header {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  background-attachment: scroll;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+  position: sticky;
+  top: 0;
+
+  width: 100%;
+  height: 60px;
+
+  background: #8d2f55;
+  color: white;
+
+  padding: 0 16px;
+
+  font-weight: 700;
+  font-size: 18px;
+
+  display: flex;
+  align-items: center;
+
+  z-index: 10;
+
+  box-shadow: 0 2px 8px #0002;
+}
+
+/* =========================
+   AREA CHAT
+========================= */
+
+#chat {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 500px;
+
+  min-height: calc(100vh - 145px);
+
+  margin: 0 auto;
+
+  padding: 18px 12px 30px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  /* Wallpaper berada di layer terpisah */
+
+  background: transparent;
 }
 
 /* =========================
@@ -131,6 +159,7 @@ header {
   height: auto;
 
   border-radius: 10px;
+
   margin-top: 3px;
 }
 
@@ -148,6 +177,7 @@ header {
   background: white;
 
   min-height: 70px;
+
   padding: 12px 8px;
 
   z-index: 20;
@@ -156,8 +186,10 @@ header {
 
   display: flex;
   flex-wrap: wrap;
+
   justify-content: center;
   align-items: center;
+
   gap: 6px;
 }
 
@@ -167,14 +199,17 @@ header {
 
 button {
   border: 0;
+
   border-radius: 99px;
 
   padding: 11px 18px;
 
   background: #8d2f55;
+
   color: white;
 
   font-size: .95rem;
+
   cursor: pointer;
 }
 
@@ -188,6 +223,7 @@ button:active {
 
 #awal {
   position: fixed;
+
   inset: 0;
 
   z-index: 30;
@@ -201,30 +237,39 @@ button:active {
   color: white;
 
   display: flex;
+
   flex-direction: column;
+
   align-items: center;
+
   justify-content: center;
 
   gap: 40px;
+
   padding: 24px;
 }
 
 #jam {
   font-size: 4rem;
+
   font-weight: 300;
 }
 
 #notif {
   background: white;
+
   color: #1d1b1a;
 
   border-radius: 18px;
+
   padding: 16px;
 
   width: 100%;
+
   max-width: 340px;
 
   text-align: left;
+
   line-height: 1.5;
 
   animation: muncul .6s, goyang 2s 1s infinite;
@@ -235,6 +280,7 @@ button:active {
 ========================= */
 
 @keyframes muncul {
+
   from {
     opacity: 0;
     transform: translateY(12px);
@@ -244,9 +290,11 @@ button:active {
     opacity: 1;
     transform: translateY(0);
   }
+
 }
 
 @keyframes goyang {
+
   0%, 80%, 100% {
     transform: none;
   }
@@ -258,6 +306,7 @@ button:active {
   90% {
     transform: translateX(6px);
   }
+
 }
 
 /* =========================
@@ -268,6 +317,7 @@ button:active {
 
   #chat {
     min-height: calc(100vh - 145px);
+
     padding: 18px 12px 30px;
   }
 
@@ -278,7 +328,7 @@ button:active {
 }
 
 /* =========================
-   SAFE AREA IPHONE
+   SAFE AREA
 ========================= */
 
 @supports (padding-bottom: env(safe-area-inset-bottom)) {
@@ -296,6 +346,9 @@ button:active {
 </head>
 
 <body>
+
+<!-- WALLPAPER -->
+<div id="wallpaper"></div>
 
 <!-- =========================
      LAYAR PEMBUKA
@@ -401,6 +454,8 @@ $("jam").textContent = new Date().toLocaleTimeString(
     minute: "2-digit"
   }
 );
+
+// SCROLL KE BAWAH
 
 const bawah = () => {
 
