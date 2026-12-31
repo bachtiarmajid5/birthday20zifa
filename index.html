@@ -8,11 +8,6 @@
 <title>Birthday 20 Zifa ❤️</title>
 
 <style>
-
-/* =================================
-   RESET
-================================= */
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -23,31 +18,20 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-}
-
-body {
   font-family: system-ui, sans-serif;
-  color: #1d1b1a;
-  background: #f3eae6;
 }
 
-/* =================================
-   WALLPAPER TETAP
-================================= */
-
+/* WALLPAPER TETAP */
 #wallpaper {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-
   z-index: 0;
   pointer-events: none;
 
   background-image:
     linear-gradient(
-      rgba(0,0,0,.30),
-      rgba(0,0,0,.30)
+      rgba(0,0,0,.38),
+      rgba(0,0,0,.38)
     ),
     url("wallpaper.jpeg");
 
@@ -56,16 +40,12 @@ body {
   background-repeat: no-repeat;
 }
 
-/* =================================
-   HEADER CHAT
-================================= */
-
+/* HEADER */
 header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-
   height: 60px;
 
   padding: 0 16px;
@@ -84,22 +64,16 @@ header {
   box-shadow: 0 2px 8px rgba(0,0,0,.2);
 }
 
-/* =================================
-   AREA CHAT
-================================= */
-
+/* CHAT */
 #chat {
   position: fixed;
-
   top: 60px;
   bottom: 85px;
-
   left: 0;
   right: 0;
 
   width: 100%;
   max-width: 500px;
-
   margin: 0 auto;
 
   padding: 18px 12px 30px;
@@ -116,15 +90,10 @@ header {
 
   scroll-behavior: smooth;
 
-  background: transparent;
-
   z-index: 1;
 }
 
-/* =================================
-   BUBBLE CHAT
-================================= */
-
+/* BUBBLE CHAT */
 .p {
   align-self: flex-start;
 
@@ -152,15 +121,10 @@ header {
 
   background: rgba(255,211,224,.98);
 
-  color: #1d1b1a;
-
   border-radius: 16px 4px 16px 16px;
 }
 
-/* =================================
-   FOTO DAN VIDEO
-================================= */
-
+/* FOTO DAN VIDEO */
 .p img,
 .p video {
   display: block;
@@ -180,10 +144,7 @@ header {
   max-height: 65vh;
 }
 
-/* =================================
-   PILIHAN JAWABAN
-================================= */
-
+/* PILIHAN JAWABAN */
 #pilihan {
   position: fixed;
 
@@ -197,8 +158,6 @@ header {
 
   padding: 12px 8px;
 
-  box-shadow: none;
-
   display: flex;
   flex-wrap: wrap;
 
@@ -209,10 +168,6 @@ header {
 
   z-index: 20;
 }
-
-/* =================================
-   TOMBOL
-================================= */
 
 button {
   border: none;
@@ -233,10 +188,7 @@ button:active {
   transform: scale(.95);
 }
 
-/* =================================
-   LAYAR NOTIFIKASI PEMBUKA
-================================= */
-
+/* LAYAR NOTIFIKASI */
 #awal {
   position: fixed;
   inset: 0;
@@ -284,10 +236,7 @@ button:active {
   animation: muncul .6s, goyang 2s 1s infinite;
 }
 
-/* =================================
-   COUNTDOWN SCREEN
-================================= */
-
+/* COUNTDOWN */
 #countdown {
   position: fixed;
   inset: 0;
@@ -340,9 +289,7 @@ button:active {
 
 #timer {
   display: flex;
-
   justify-content: center;
-
   gap: 9px;
 
   width: 100%;
@@ -358,7 +305,6 @@ button:active {
   border-radius: 14px;
 
   background: rgba(255,255,255,.15);
-
   border: 1px solid rgba(255,255,255,.2);
 
   backdrop-filter: blur(5px);
@@ -392,10 +338,7 @@ button:active {
   color: rgba(255,255,255,.75);
 }
 
-/* =================================
-   ANIMASI
-================================= */
-
+/* ANIMASI */
 @keyframes muncul {
   from {
     opacity: 0;
@@ -432,19 +375,10 @@ button:active {
   }
 }
 
-/* =================================
-   RESPONSIVE HP
-================================= */
-
+/* RESPONSIVE */
 @media (max-width: 500px) {
-
   .p {
     max-width: 88%;
-  }
-
-  #chat {
-    padding-left: 12px;
-    padding-right: 12px;
   }
 
   #countdown h1 {
@@ -454,40 +388,26 @@ button:active {
   .time-box span {
     font-size: 25px;
   }
-
 }
 
-/* =================================
-   SAFE AREA
-================================= */
-
+/* SAFE AREA */
 @supports (padding-bottom: env(safe-area-inset-bottom)) {
-
   #pilihan {
     padding-bottom: max(
       12px,
       env(safe-area-inset-bottom)
     );
   }
-
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- =================================
-     WALLPAPER
-================================= -->
-
+<!-- WALLPAPER -->
 <div id="wallpaper"></div>
 
-
-<!-- =================================
-     COUNTDOWN
-================================= -->
-
+<!-- COUNTDOWN -->
 <div id="countdown">
 
   <div class="heart">❤️</div>
@@ -535,70 +455,58 @@ button:active {
 
 </div>
 
-
-<!-- =================================
-     LAYAR NOTIFIKASI
-================================= -->
-
+<!-- NOTIFIKASI PEMBUKA -->
 <div id="awal">
 
   <div id="jamPembuka"></div>
 
   <button id="notif">
-
     <b id="dari"></b>
-
     <br>
-
     Sayang, buka dong 🥺
-
   </button>
 
 </div>
 
-
-<!-- =================================
-     HEADER CHAT
-================================= -->
-
+<!-- HEADER -->
 <header id="nama"></header>
 
-
-<!-- =================================
-     AREA CHAT
-================================= -->
-
+<!-- CHAT -->
 <main id="chat"></main>
 
-
-<!-- =================================
-     PILIHAN JAWABAN
-================================= -->
-
+<!-- PILIHAN -->
 <div id="pilihan"></div>
 
-
-<!-- =================================
-     MUSIK CLOUD 9
-================================= -->
-
+<!-- MUSIK -->
 <audio id="lagu" src="cloud9.mp3" loop></audio>
-
 
 <script>
 
 /* =================================
-   PENGATURAN WEBSITE
+   PENGATURAN
 ================================= */
 
 const PENGIRIM = "Bachtiar ❤️";
 
-// WAKTU PEMBUKAAN
-// 22 Januari 2027 pukul 00.00 WIB
 
-const WAKTU_BUKA = new Date(
-  "2027-01-1T00:00:00+07:00"
-).getTime();
+/* =================================
+   WAKTU PEMBUKAAN
+   22 JANUARI 2027
+   00.00 WIB
+================================= */
+
+// WIB = UTC + 7
+// 22 Januari 00.00 WIB
+// sama dengan 21 Januari 17.00 UTC
+
+const WAKTU_BUKA = Date.UTC(
+  2027,
+  0,
+  21,
+  17,
+  0,
+  0
+);
 
 
 /* =================================
@@ -670,7 +578,7 @@ $("dari").textContent = PENGIRIM;
 
 
 /* =================================
-   JAM NOTIFIKASI
+   JAM PEMBUKA
 ================================= */
 
 function updateJamPembuka() {
@@ -695,6 +603,7 @@ setInterval(updateJamPembuka, 1000);
 
 /* =================================
    COUNTDOWN
+   PERBAIKAN NaN
 ================================= */
 
 let intervalCountdown;
@@ -706,10 +615,9 @@ function updateCountdown() {
   const selisih = WAKTU_BUKA - sekarang;
 
   // Jika waktu sudah tiba
-
   if (selisih <= 0) {
 
-    $("countdown").remove();
+    $("countdown").style.display = "none";
 
     clearInterval(intervalCountdown);
 
@@ -717,6 +625,7 @@ function updateCountdown() {
 
   }
 
+  // Perhitungan waktu
   const hari = Math.floor(
     selisih / (1000 * 60 * 60 * 24)
   );
@@ -733,6 +642,7 @@ function updateCountdown() {
     (selisih / 1000) % 60
   );
 
+  // Tampilkan countdown
   $("hari").textContent =
     String(hari).padStart(2, "0");
 
@@ -747,12 +657,10 @@ function updateCountdown() {
 
 }
 
-// Periksa langsung saat website dibuka
-
+// Jalankan saat halaman dibuka
 updateCountdown();
 
 // Perbarui setiap detik
-
 intervalCountdown = setInterval(
   updateCountdown,
   1000
@@ -760,7 +668,7 @@ intervalCountdown = setInterval(
 
 
 /* =================================
-   SCROLL KHUSUS CHAT
+   SCROLL CHAT
 ================================= */
 
 const bawah = () => {
@@ -776,7 +684,7 @@ const bawah = () => {
 
 
 /* =================================
-   MEMBUAT BUBBLE CHAT
+   BUBBLE CHAT
 ================================= */
 
 function balon(kelas = "") {
@@ -939,13 +847,12 @@ const tombol = pilihan => new Promise(r => {
 
 
 /* =================================
-   MULAI PERCAKAPAN
+   MULAI CHAT
 ================================= */
 
 async function mulai() {
 
   // Tunggu notifikasi ditekan
-
   await new Promise(r => {
 
     $("notif").onclick = r;
@@ -953,17 +860,14 @@ async function mulai() {
   });
 
   // Hilangkan layar pembuka
-
   $("awal").remove();
 
-  // Mulai musik Cloud 9
-
+  // Mulai musik
   $("lagu").volume = .3;
 
   $("lagu").play().catch(() => {});
 
   // Aktifkan audio context
-
   const AudioContext =
     window.AudioContext ||
     window.webkitAudioContext;
@@ -973,21 +877,15 @@ async function mulai() {
     audio = new AudioContext();
 
     if (audio.state === "suspended") {
-
       audio.resume();
-
     }
 
   }
 
-  // Jalankan seluruh percakapan
-
+  // Jalankan alur percakapan
   for (const a of ALUR) {
 
-    /* =========================
-       PILIHAN JAWABAN
-    ========================= */
-
+    // PILIHAN JAWABAN
     if (a.tanya) {
 
       const d = balon("saya");
@@ -1004,10 +902,7 @@ async function mulai() {
 
     }
 
-    /* =========================
-       EFEK MENGETIK
-    ========================= */
-
+    // EFEK MENGETIK
     const d = balon();
 
     d.textContent = "sedang mengetik...";
@@ -1021,25 +916,17 @@ async function mulai() {
     nada(784, .12, .15);
 
     setTimeout(() => {
-
       nada(1047, .25, .15);
-
     }, 110);
 
-    /* =========================
-       PESAN TEKS
-    ========================= */
-
+    // PESAN TEKS
     if (a.teks) {
 
       d.textContent = a.teks;
 
     }
 
-    /* =========================
-       FOTO / VIDEO
-    ========================= */
-
+    // FOTO ATAU VIDEO
     else {
 
       const m = document.createElement(
@@ -1055,9 +942,7 @@ async function mulai() {
         m.alt = "Foto kenangan kita";
 
         m.onload = () => {
-
           bawah();
-
         };
 
       }
@@ -1083,14 +968,14 @@ async function mulai() {
           $("chat").dataset.video = "";
 
           if (!m.ended) {
-
             $("lagu").play().catch(() => {});
-
           }
 
         };
 
         m.onended = () => {
+
+          $("chat").dataset.video = "1";
 
           $("chat").dataset.video = "";
 
@@ -1099,9 +984,7 @@ async function mulai() {
         };
 
         m.onloadedmetadata = () => {
-
           bawah();
-
         };
 
       }
@@ -1125,10 +1008,6 @@ async function mulai() {
 
     }
 
-    /* =========================
-       SCROLL PESAN TERBARU
-    ========================= */
-
     bawah();
 
     await jeda(900);
@@ -1139,11 +1018,12 @@ async function mulai() {
 
 
 /* =================================
-   JALANKAN SISTEM CHAT
+   JALANKAN WEBSITE
 ================================= */
 
-// Layar notifikasi sudah siap di belakang
-// countdown dan akan muncul saat waktunya tiba.
+// Countdown dan chat siap.
+// Countdown menutupi layar pembuka
+// sampai 22 Januari 2027 pukul 00.00 WIB.
 
 mulai();
 
