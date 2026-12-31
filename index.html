@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,15 +12,22 @@
   margin: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: #f3eae6;
   color: #1d1b1a;
   font-family: system-ui, sans-serif;
   min-height: 100vh;
-  padding: 65px 0 85px;
+  padding: 75px 0 85px;
 }
 
-/* HEADER */
+/* =========================
+   HEADER
+========================= */
+
 header {
   position: fixed;
   top: 0;
@@ -30,25 +38,33 @@ header {
   color: white;
   padding: 18px 16px;
   font-weight: 700;
-  z-index: 2;
+  z-index: 10;
   box-shadow: 0 2px 8px #0002;
+  display: flex;
+  align-items: center;
 }
 
-/* AREA CHAT */
+/* =========================
+   AREA CHAT
+========================= */
+
 #chat {
+  width: 100%;
   max-width: 500px;
-  min-height: calc(100vh - 150px);
-  margin: auto;
-  padding: 18px 12px;
+  min-height: calc(100vh - 160px);
+  margin: 0 auto;
+  padding: 18px 12px 30px;
+
   display: flex;
   flex-direction: column;
   gap: 10px;
 
-  /* WALLPAPER CHAT */
+  /* WALLPAPER TRANSPARAN 0.15 */
+
   background-image:
     linear-gradient(
-      rgba(255, 240, 245, 0.30),
-      rgba(255, 240, 245, 0.30)
+      rgba(255, 240, 245, 0.15),
+      rgba(255, 240, 245, 0.15)
     ),
     url("wallpaper.jpeg");
 
@@ -58,63 +74,108 @@ header {
   background-attachment: scroll;
 }
 
-/* BUBBLE CHAT */
+/* =========================
+   BUBBLE CHAT
+========================= */
+
 .p {
   align-self: flex-start;
+
   background: rgba(255,255,255,0.96);
+
   padding: 10px 14px;
+
   border-radius: 4px 16px 16px 16px;
+
   max-width: 82%;
+
   line-height: 1.5;
+
   overflow-wrap: anywhere;
+
   animation: muncul .3s ease;
+
   box-shadow: 0 2px 5px #0001;
 }
 
 .saya {
   align-self: flex-end;
+
   background: rgba(255,211,224,0.97);
+
   border-radius: 16px 4px 16px 16px;
 }
 
-/* FOTO DAN VIDEO */
+/* =========================
+   FOTO DAN VIDEO
+========================= */
+
 .p img,
 .p video {
   display: block;
+
   width: 100%;
+
   max-width: 300px;
+
   min-width: 220px;
+
   border-radius: 10px;
+
   margin-top: 3px;
 }
 
-/* PILIHAN JAWABAN */
+/* =========================
+   PILIHAN JAWABAN
+========================= */
+
 #pilihan {
   position: fixed;
+
   bottom: 0;
   left: 0;
   right: 0;
+
   background: white;
+
   text-align: center;
+
   min-height: 70px;
+
   padding: 12px 8px;
-  z-index: 3;
+
+  z-index: 20;
+
   box-shadow: 0 -2px 10px #0001;
+
   display: flex;
+
   flex-wrap: wrap;
+
   justify-content: center;
+
   align-items: center;
+
   gap: 6px;
 }
 
-/* BUTTON */
+/* =========================
+   BUTTON
+========================= */
+
 button {
   border: 0;
+
   border-radius: 99px;
+
   padding: 11px 18px;
+
   background: #8d2f55;
+
   color: white;
+
   font-size: .95rem;
+
   cursor: pointer;
 }
 
@@ -122,43 +183,74 @@ button:active {
   transform: scale(.95);
 }
 
-/* LAYAR PEMBUKA */
+/* =========================
+   LAYAR PEMBUKA
+========================= */
+
 #awal {
   position: fixed;
+
   inset: 0;
-  z-index: 5;
-  background: linear-gradient(160deg, #4a1d3f, #b4476e);
+
+  z-index: 30;
+
+  background: linear-gradient(
+    160deg,
+    #4a1d3f,
+    #b4476e
+  );
+
   color: white;
+
   display: flex;
+
   flex-direction: column;
+
   align-items: center;
+
   justify-content: center;
+
   gap: 40px;
+
   padding: 24px;
 }
 
 #jam {
   font-size: 4rem;
+
   font-weight: 300;
 }
 
 #notif {
   background: white;
+
   color: #1d1b1a;
+
   border-radius: 18px;
+
   padding: 16px;
+
   width: 100%;
+
   max-width: 340px;
+
   text-align: left;
+
   line-height: 1.5;
+
   animation: muncul .6s, goyang 2s 1s infinite;
 }
+
+/* =========================
+   ANIMASI
+========================= */
 
 @keyframes muncul {
   from {
     opacity: 0;
     transform: translateY(12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -169,63 +261,103 @@ button:active {
   0%, 80%, 100% {
     transform: none;
   }
+
   85% {
     transform: translateX(-6px);
   }
+
   90% {
     transform: translateX(6px);
   }
 }
 
-/* RESPONSIVE */
+/* =========================
+   RESPONSIVE HP
+========================= */
+
 @media (max-width: 500px) {
+
+  body {
+    padding-top: 75px;
+    padding-bottom: 85px;
+  }
+
   #chat {
-    min-height: calc(100vh - 150px);
+    min-height: calc(100vh - 160px);
+    padding: 18px 12px 30px;
   }
 
   .p {
     max-width: 88%;
   }
+
 }
+
+/* AREA AMAN IPHONE */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+
+  #pilihan {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+}
+
 </style>
 </head>
 
 <body>
 
-<!-- LAYAR PEMBUKA -->
+<!-- =========================
+     LAYAR PEMBUKA
+========================= -->
+
 <div id="awal">
 
   <div id="jam"></div>
 
   <button id="notif">
+
     <b id="dari"></b>
+
     <br>
+
     Sayang, buka dong 🥺
+
   </button>
 
 </div>
 
-<!-- HEADER -->
+<!-- =========================
+     HEADER NAMA
+========================= -->
+
 <header id="nama"></header>
 
-<!-- CHAT -->
+<!-- =========================
+     AREA CHAT
+========================= -->
+
 <main id="chat"></main>
 
-<!-- PILIHAN -->
+<!-- =========================
+     PILIHAN JAWABAN
+========================= -->
+
 <div id="pilihan"></div>
 
-<!-- MUSIK -->
+<!-- =========================
+     MUSIK
+========================= -->
+
 <audio id="lagu" src="cloud9.mp3" loop></audio>
 
 <script>
 
-// ==================================
+// =====================================
 // PENGATURAN
-// ==================================
+// =====================================
 
 const PENGIRIM = "Bachtiar ❤️";
-
-// Wallpaper chat: wallpaper.jpeg
 
 const ALUR = [
 
@@ -270,11 +402,15 @@ const ALUR = [
 
 ];
 
-// ==================================
+// =====================================
+// FUNGSI DASAR
+// =====================================
 
 const $ = id => document.getElementById(id);
 
-$("nama").textContent = $("dari").textContent = PENGIRIM;
+$("nama").textContent = PENGIRIM;
+
+$("dari").textContent = PENGIRIM;
 
 $("jam").textContent = new Date().toLocaleTimeString(
   "id-ID",
@@ -285,19 +421,21 @@ $("jam").textContent = new Date().toLocaleTimeString(
 );
 
 const bawah = () => {
+
   window.scrollTo({
     top: document.body.scrollHeight,
     behavior: "smooth"
   });
+
 };
 
 const jeda = ms => new Promise(
   r => setTimeout(r, ms)
 );
 
-// ==================================
+// =====================================
 // MEMBUAT BUBBLE CHAT
-// ==================================
+// =====================================
 
 function balon(kelas = "") {
 
@@ -311,15 +449,22 @@ function balon(kelas = "") {
 
 }
 
-// ==================================
+// =====================================
 // EFEK SUARA
-// ==================================
+// =====================================
 
 let audio;
 
-function nada(f, d = .04, v = .08, tipe = "sine") {
+function nada(
+  f,
+  d = .04,
+  v = .08,
+  tipe = "sine"
+) {
 
-  if (!audio || $("chat").dataset.video == "1") return;
+  if (!audio || $("chat").dataset.video == "1") {
+    return;
+  }
 
   const o = audio.createOscillator();
 
@@ -348,7 +493,9 @@ function nada(f, d = .04, v = .08, tipe = "sine") {
 
 function tuk() {
 
-  if (!audio || $("chat").dataset.video == "1") return;
+  if (!audio || $("chat").dataset.video == "1") {
+    return;
+  }
 
   const n = Math.floor(audio.sampleRate * .025);
 
@@ -387,9 +534,9 @@ function tuk() {
 
 }
 
-// ==================================
+// =====================================
 // EFEK MENGETIK
-// ==================================
+// =====================================
 
 async function ketik() {
 
@@ -403,9 +550,9 @@ async function ketik() {
 
 }
 
-// ==================================
+// =====================================
 // TOMBOL BALASAN
-// ==================================
+// =====================================
 
 const tombol = pilihan => new Promise(r => {
 
@@ -431,13 +578,13 @@ const tombol = pilihan => new Promise(r => {
 
 });
 
-// ==================================
+// =====================================
 // MENJALANKAN CHAT
-// ==================================
+// =====================================
 
 async function mulai() {
 
-  // Menunggu notifikasi dibuka
+  // Tunggu notifikasi diklik
 
   await new Promise(r => {
 
@@ -445,17 +592,17 @@ async function mulai() {
 
   });
 
-  // Menghilangkan layar pembuka
+  // Hilangkan layar pembuka
 
   $("awal").remove();
 
-  // Memulai musik
+  // Mulai musik
 
   $("lagu").volume = .3;
 
   $("lagu").play().catch(() => {});
 
-  // Memulai audio effect
+  // Audio effect
 
   const AudioContext =
     window.AudioContext || window.webkitAudioContext;
@@ -465,16 +612,20 @@ async function mulai() {
     audio = new AudioContext();
 
     if (audio.state === "suspended") {
+
       audio.resume();
+
     }
 
   }
 
-  // Menampilkan pesan satu per satu
+  // Jalankan urutan chat
 
   for (const a of ALUR) {
 
-    // Jika ada pertanyaan
+    // =================================
+    // JIKA PESAN BERUPA PERTANYAAN
+    // =================================
 
     if (a.tanya) {
 
@@ -492,7 +643,9 @@ async function mulai() {
 
     }
 
-    // Bubble mengetik
+    // =================================
+    // EFEK MENGETIK
+    // =================================
 
     const d = balon();
 
@@ -510,7 +663,9 @@ async function mulai() {
 
     }, 110);
 
-    // Jika pesan berupa teks
+    // =================================
+    // PESAN TEKS
+    // =================================
 
     if (a.teks) {
 
@@ -518,7 +673,9 @@ async function mulai() {
 
     }
 
-    // Jika pesan berupa foto atau video
+    // =================================
+    // PESAN FOTO / VIDEO
+    // =================================
 
     else {
 
@@ -557,15 +714,19 @@ async function mulai() {
 
         m.onpause = () => {
 
-          $("lagu").play().catch(() => {});
-
           $("chat").dataset.video = "";
+
+          if (!m.ended) {
+
+            $("lagu").play().catch(() => {});
+
+          }
 
         };
 
         m.onended = () => {
 
-          $("chat").dataset.video = "";
+          $("chat").dataset.video = "0";
 
           $("lagu").play().catch(() => {});
 
@@ -592,6 +753,10 @@ async function mulai() {
   }
 
 }
+
+// =====================================
+// MULAI PROGRAM
+// =====================================
 
 mulai();
 
