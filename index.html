@@ -21,7 +21,7 @@ body {
   color: #1d1b1a;
   font-family: system-ui, sans-serif;
   min-height: 100vh;
-  padding: 75px 0 85px;
+  padding: 0 0 85px;
 }
 
 /* =========================
@@ -29,29 +29,35 @@ body {
 ========================= */
 
 header {
-  position: fixed;
+  position: sticky;
   top: 0;
   left: 0;
-  right: 0;
+  width: 100%;
   height: 60px;
+
   background: #8d2f55;
   color: white;
-  padding: 18px 16px;
+
+  padding: 0 16px;
   font-weight: 700;
-  z-index: 10;
-  box-shadow: 0 2px 8px #0002;
+  font-size: 18px;
+
   display: flex;
   align-items: center;
+
+  z-index: 10;
+  box-shadow: 0 2px 8px #0002;
 }
 
 /* =========================
-   AREA CHAT
+   AREA CHAT + WALLPAPER
 ========================= */
 
 #chat {
   width: 100%;
   max-width: 500px;
-  min-height: calc(100vh - 160px);
+  min-height: calc(100vh - 145px);
+
   margin: 0 auto;
   padding: 18px 12px 30px;
 
@@ -59,12 +65,12 @@ header {
   flex-direction: column;
   gap: 10px;
 
-  /* WALLPAPER TRANSPARAN 0.15 */
+  /* WALLPAPER GELAP 50% */
 
   background-image:
     linear-gradient(
-      rgba(255, 240, 245, 0.15),
-      rgba(255, 240, 245, 0.15)
+      rgba(0, 0, 0, 0.30),
+      rgba(0, 0, 0, 0.30)
     ),
     url("wallpaper.jpeg");
 
@@ -81,7 +87,7 @@ header {
 .p {
   align-self: flex-start;
 
-  background: rgba(255,255,255,0.96);
+  background: rgba(255,255,255,0.97);
 
   padding: 10px 14px;
 
@@ -95,15 +101,19 @@ header {
 
   animation: muncul .3s ease;
 
-  box-shadow: 0 2px 5px #0001;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+
+  color: #1d1b1a;
 }
 
 .saya {
   align-self: flex-end;
 
-  background: rgba(255,211,224,0.97);
+  background: rgba(255,211,224,0.98);
 
   border-radius: 16px 4px 16px 16px;
+
+  color: #1d1b1a;
 }
 
 /* =========================
@@ -115,13 +125,12 @@ header {
   display: block;
 
   width: 100%;
-
   max-width: 300px;
-
   min-width: 220px;
 
-  border-radius: 10px;
+  height: auto;
 
+  border-radius: 10px;
   margin-top: 3px;
 }
 
@@ -138,10 +147,7 @@ header {
 
   background: white;
 
-  text-align: center;
-
   min-height: 70px;
-
   padding: 12px 8px;
 
   z-index: 20;
@@ -149,13 +155,9 @@ header {
   box-shadow: 0 -2px 10px #0001;
 
   display: flex;
-
   flex-wrap: wrap;
-
   justify-content: center;
-
   align-items: center;
-
   gap: 6px;
 }
 
@@ -165,17 +167,14 @@ header {
 
 button {
   border: 0;
-
   border-radius: 99px;
 
   padding: 11px 18px;
 
   background: #8d2f55;
-
   color: white;
 
   font-size: .95rem;
-
   cursor: pointer;
 }
 
@@ -189,7 +188,6 @@ button:active {
 
 #awal {
   position: fixed;
-
   inset: 0;
 
   z-index: 30;
@@ -203,39 +201,30 @@ button:active {
   color: white;
 
   display: flex;
-
   flex-direction: column;
-
   align-items: center;
-
   justify-content: center;
 
   gap: 40px;
-
   padding: 24px;
 }
 
 #jam {
   font-size: 4rem;
-
   font-weight: 300;
 }
 
 #notif {
   background: white;
-
   color: #1d1b1a;
 
   border-radius: 18px;
-
   padding: 16px;
 
   width: 100%;
-
   max-width: 340px;
 
   text-align: left;
-
   line-height: 1.5;
 
   animation: muncul .6s, goyang 2s 1s infinite;
@@ -277,13 +266,8 @@ button:active {
 
 @media (max-width: 500px) {
 
-  body {
-    padding-top: 75px;
-    padding-bottom: 85px;
-  }
-
   #chat {
-    min-height: calc(100vh - 160px);
+    min-height: calc(100vh - 145px);
     padding: 18px 12px 30px;
   }
 
@@ -293,11 +277,17 @@ button:active {
 
 }
 
-/* AREA AMAN IPHONE */
+/* =========================
+   SAFE AREA IPHONE
+========================= */
+
 @supports (padding-bottom: env(safe-area-inset-bottom)) {
 
   #pilihan {
-    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    padding-bottom: max(
+      12px,
+      env(safe-area-inset-bottom)
+    );
   }
 
 }
@@ -327,27 +317,19 @@ button:active {
 
 </div>
 
-<!-- =========================
-     HEADER NAMA
-========================= -->
+<!-- HEADER -->
 
 <header id="nama"></header>
 
-<!-- =========================
-     AREA CHAT
-========================= -->
+<!-- AREA CHAT -->
 
 <main id="chat"></main>
 
-<!-- =========================
-     PILIHAN JAWABAN
-========================= -->
+<!-- PILIHAN -->
 
 <div id="pilihan"></div>
 
-<!-- =========================
-     MUSIK
-========================= -->
+<!-- MUSIK -->
 
 <audio id="lagu" src="cloud9.mp3" loop></audio>
 
@@ -423,7 +405,7 @@ $("jam").textContent = new Date().toLocaleTimeString(
 const bawah = () => {
 
   window.scrollTo({
-    top: document.body.scrollHeight,
+    top: document.documentElement.scrollHeight,
     behavior: "smooth"
   });
 
@@ -612,9 +594,7 @@ async function mulai() {
     audio = new AudioContext();
 
     if (audio.state === "suspended") {
-
       audio.resume();
-
     }
 
   }
@@ -623,9 +603,7 @@ async function mulai() {
 
   for (const a of ALUR) {
 
-    // =================================
-    // JIKA PESAN BERUPA PERTANYAAN
-    // =================================
+    // PERTANYAAN
 
     if (a.tanya) {
 
@@ -643,9 +621,7 @@ async function mulai() {
 
     }
 
-    // =================================
     // EFEK MENGETIK
-    // =================================
 
     const d = balon();
 
@@ -663,9 +639,7 @@ async function mulai() {
 
     }, 110);
 
-    // =================================
     // PESAN TEKS
-    // =================================
 
     if (a.teks) {
 
@@ -673,9 +647,7 @@ async function mulai() {
 
     }
 
-    // =================================
-    // PESAN FOTO / VIDEO
-    // =================================
+    // FOTO / VIDEO
 
     else {
 
@@ -696,7 +668,7 @@ async function mulai() {
 
       };
 
-      // Pengaturan video
+      // PENGATURAN VIDEO
 
       if (a.video) {
 
@@ -717,16 +689,14 @@ async function mulai() {
           $("chat").dataset.video = "";
 
           if (!m.ended) {
-
             $("lagu").play().catch(() => {});
-
           }
 
         };
 
         m.onended = () => {
 
-          $("chat").dataset.video = "0";
+          $("chat").dataset.video = "";
 
           $("lagu").play().catch(() => {});
 
