@@ -2,115 +2,600 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>1 pesan baru</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 pesan baru ❤️</title>
+
 <style>
-*{box-sizing:border-box;margin:0}
-body{background:#f3eae6;color:#1d1b1a;font-family:system-ui,sans-serif;min-height:100vh;padding:70px 12px 90px}
-header,#pilihan{position:fixed;left:0;right:0;background:#8d2f55;color:#fff;padding:14px 16px}
-header{top:0;font-weight:700;z-index:2}
-#pilihan{bottom:0;background:#fff;text-align:center;min-height:70px}
-#chat{max-width:420px;margin:auto;display:flex;flex-direction:column;gap:8px}
-.p{align-self:flex-start;background:#fff;padding:10px 14px;border-radius:4px 16px 16px 16px;max-width:82%;line-height:1.5;animation:m .3s}
-.saya{align-self:flex-end;background:#ffd3e0;border-radius:16px 4px 16px 16px}
-.p img,.p video{display:block;width:100%;min-width:220px;border-radius:10px}
-@keyframes m{from{opacity:0;transform:translateY(12px)}}
-button{border:0;border-radius:99px;padding:11px 20px;margin:0 4px;background:#8d2f55;color:#fff;font-size:1rem;cursor:pointer}
-#awal{position:fixed;inset:0;z-index:5;background:linear-gradient(160deg,#4a1d3f,#b4476e);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:24px}
-#jam{font-size:4rem;font-weight:300}
-#notif{background:#fff;color:#1d1b1a;border-radius:18px;padding:16px;width:100%;max-width:340px;text-align:left;line-height:1.5;animation:m .6s,g 2s 1s infinite}
-@keyframes g{0%,80%,100%{transform:none}85%{transform:translateX(-6px)}90%{transform:translateX(6px)}}
-</style>
-</head>
-<body>
-<div id="awal">
-  <div id="jam"></div>
-  <button id="notif"><b id="dari"></b><br>Sayang, buka dong 🥺</button>
-</div>
-<header id="nama"></header>
-<main id="chat"></main>
-<div id="pilihan"></div>
-<audio id="lagu" src="cloud9.mp3" loop></audio>
-<script>
-// ===== UBAH DI SINI =====
-const PENGIRIM="Bachtiar ❤️";
-// teks = pesan, foto/video = nama file, tanya = tombol balasan
-const ALUR=[
- {teks:"Sayang, lagi apa?"},
- {tanya:["Lagi rebahan","Lagi kangen kamu"]},
- {teks:"Hehe. Kamu tau ga hari ini hari apa?"},
- {tanya:["Tau dong","Hari apa emang?"]},
- {teks:"Hari lahirnya orang paling aku sayang 🤍"},
- {foto:"foto1.jpeg"},{teks:"Ini favoritku."},
- {foto:"foto2.jpeg"},{foto:"foto3.jpeg"},{foto:"foto4.jpeg"},
- {teks:"Aku ada sesuatu buat kamu..."},
- {tanya:["Apa tuh?","Mana??"]},
- {video:"animasi.mp4"},
- {teks:"Selamat ulang tahun ke-20, Zifa sayang 🎂"},
- {teks:"Semoga semua harapanmu terkabul, sehat selalu, dan tetap di sisiku ❤️"}
-];
-// ========================
-const $=id=>document.getElementById(id);
-$("nama").textContent=$("dari").textContent=PENGIRIM;
-$("jam").textContent=new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
-const bawah=()=>window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
-const jeda=ms=>new Promise(r=>setTimeout(r,ms));
-function balon(kelas=""){
-  const d=document.createElement("div");d.className="p "+kelas;
-  $("chat").appendChild(d);return d;
+* {
+  box-sizing: border-box;
+  margin: 0;
 }
-let audio;
-function nada(f,d=.04,v=.08,tipe="sine"){
-  if(!audio||$("chat").dataset.video=="1")return;
-  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
-  o.type=tipe;o.frequency.value=f;g.gain.setValueAtTime(v,t);
-  g.gain.exponentialRampToValueAtTime(.001,t+d);
-  o.connect(g).connect(audio.destination);o.start();o.stop(t+d);
+
+body {
+  background: #f3eae6;
+  color: #1d1b1a;
+  font-family: system-ui, sans-serif;
+  min-height: 100vh;
+  padding: 65px 0 85px;
 }
-function tuk(){
-  if(!audio||$("chat").dataset.video=="1")return;
-  const n=Math.floor(audio.sampleRate*.025),buf=audio.createBuffer(1,n,audio.sampleRate),d=buf.getChannelData(0);
-  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);
-  const src=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();
-  src.buffer=buf;f.type="bandpass";f.frequency.value=1800+Math.random()*800;g.gain.value=.35;
-  src.connect(f).connect(g).connect(audio.destination);src.start();
+
+/* HEADER */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: #8d2f55;
+  color: white;
+  padding: 18px 16px;
+  font-weight: 700;
+  z-index: 2;
+  box-shadow: 0 2px 8px #0002;
 }
-async function ketik(){
-  for(let n=0;n<10;n++){tuk();await jeda(90+Math.random()*90)}
+
+/* AREA CHAT */
+#chat {
+  max-width: 500px;
+  min-height: calc(100vh - 150px);
+  margin: auto;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  /* WALLPAPER CHAT */
+  background-image:
+    linear-gradient(
+      rgba(255, 240, 245, 0.30),
+      rgba(255, 240, 245, 0.30)
+    ),
+    url("wallpaper.jpeg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
 }
-const tombol=pilihan=>new Promise(r=>pilihan.forEach(t=>{
-  const b=document.createElement("button");b.textContent=t;
-  b.onclick=()=>{$("lagu").play().catch(()=>{});$("pilihan").textContent="";r(t)};
-  $("pilihan").appendChild(b);
-}));
-async function mulai(){
-  await new Promise(r=>$("notif").onclick=r);
-  $("awal").remove();
-  $("lagu").play().catch(()=>{});
-  audio=new (window.AudioContext||window.webkitAudioContext)();
-  $("lagu").volume=.3;
-  for(const a of ALUR){
-    if(a.tanya){balon("saya").textContent=await tombol(a.tanya);nada(500,.12,.2);bawah();await jeda(600);continue}
-    const d=balon();d.textContent="sedang mengetik...";bawah();
-    await ketik();nada(784,.12,.15);setTimeout(()=>nada(1047,.25,.15),110);
-    if(a.teks)d.textContent=a.teks;
-    else{
-      const m=document.createElement(a.video?"video":"img");
-      d.textContent="";d.appendChild(m);
-      m.onload=m.onloadeddata=bawah;
-      m.onerror=()=>d.textContent=`(file ${a.foto||a.video} belum ada)`;
-      if(a.video){
-        m.controls=true;m.playsInline=true;
-        m.onplay=()=>{$("lagu").pause();$("chat").dataset.video="1"};
-        m.onpause=()=>{$("lagu").play().catch(()=>{});$("chat").dataset.video=""};
-      }
-      m.src=a.foto||a.video;
-      if(a.video){await tombol(["Sudah aku tonton 🥹"])}
-    }
-    bawah();await jeda(900);
+
+/* BUBBLE CHAT */
+.p {
+  align-self: flex-start;
+  background: rgba(255,255,255,0.96);
+  padding: 10px 14px;
+  border-radius: 4px 16px 16px 16px;
+  max-width: 82%;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  animation: muncul .3s ease;
+  box-shadow: 0 2px 5px #0001;
+}
+
+.saya {
+  align-self: flex-end;
+  background: rgba(255,211,224,0.97);
+  border-radius: 16px 4px 16px 16px;
+}
+
+/* FOTO DAN VIDEO */
+.p img,
+.p video {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  min-width: 220px;
+  border-radius: 10px;
+  margin-top: 3px;
+}
+
+/* PILIHAN JAWABAN */
+#pilihan {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  text-align: center;
+  min-height: 70px;
+  padding: 12px 8px;
+  z-index: 3;
+  box-shadow: 0 -2px 10px #0001;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+/* BUTTON */
+button {
+  border: 0;
+  border-radius: 99px;
+  padding: 11px 18px;
+  background: #8d2f55;
+  color: white;
+  font-size: .95rem;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+/* LAYAR PEMBUKA */
+#awal {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: linear-gradient(160deg, #4a1d3f, #b4476e);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 24px;
+}
+
+#jam {
+  font-size: 4rem;
+  font-weight: 300;
+}
+
+#notif {
+  background: white;
+  color: #1d1b1a;
+  border-radius: 18px;
+  padding: 16px;
+  width: 100%;
+  max-width: 340px;
+  text-align: left;
+  line-height: 1.5;
+  animation: muncul .6s, goyang 2s 1s infinite;
+}
+
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
+
+@keyframes goyang {
+  0%, 80%, 100% {
+    transform: none;
+  }
+  85% {
+    transform: translateX(-6px);
+  }
+  90% {
+    transform: translateX(6px);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 500px) {
+  #chat {
+    min-height: calc(100vh - 150px);
+  }
+
+  .p {
+    max-width: 88%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LAYAR PEMBUKA -->
+<div id="awal">
+
+  <div id="jam"></div>
+
+  <button id="notif">
+    <b id="dari"></b>
+    <br>
+    Sayang, buka dong 🥺
+  </button>
+
+</div>
+
+<!-- HEADER -->
+<header id="nama"></header>
+
+<!-- CHAT -->
+<main id="chat"></main>
+
+<!-- PILIHAN -->
+<div id="pilihan"></div>
+
+<!-- MUSIK -->
+<audio id="lagu" src="cloud9.mp3" loop></audio>
+
+<script>
+
+// ==================================
+// PENGATURAN
+// ==================================
+
+const PENGIRIM = "Bachtiar ❤️";
+
+// Wallpaper chat: wallpaper.jpeg
+
+const ALUR = [
+
+  {teks: "Sayang, lagi apa?"},
+
+  {tanya: [
+    "Lagi rebahan",
+    "Lagi kangen kamu"
+  ]},
+
+  {teks: "Hehe. Kamu tau ga hari ini hari apa?"},
+
+  {tanya: [
+    "Tau dong",
+    "Hari apa emang?"
+  ]},
+
+  {teks: "Hari lahirnya orang paling aku sayang 🤍"},
+
+  {foto: "foto1.jpeg"},
+
+  {teks: "Ini favoritku."},
+
+  {foto: "foto2.jpeg"},
+
+  {foto: "foto3.jpeg"},
+
+  {foto: "foto4.jpeg"},
+
+  {teks: "Aku ada sesuatu buat kamu..."},
+
+  {tanya: [
+    "Apa tuh?",
+    "Mana??"
+  ]},
+
+  {video: "animasi.mp4"},
+
+  {teks: "Selamat ulang tahun ke-20, Zifa sayang 🎂"},
+
+  {teks: "Semoga semua harapanmu terkabul, sehat selalu, dan tetap di sisiku ❤️"}
+
+];
+
+// ==================================
+
+const $ = id => document.getElementById(id);
+
+$("nama").textContent = $("dari").textContent = PENGIRIM;
+
+$("jam").textContent = new Date().toLocaleTimeString(
+  "id-ID",
+  {
+    hour: "2-digit",
+    minute: "2-digit"
+  }
+);
+
+const bawah = () => {
+  window.scrollTo({
+    top: document.body.scrollHeight,
+    behavior: "smooth"
+  });
+};
+
+const jeda = ms => new Promise(
+  r => setTimeout(r, ms)
+);
+
+// ==================================
+// MEMBUAT BUBBLE CHAT
+// ==================================
+
+function balon(kelas = "") {
+
+  const d = document.createElement("div");
+
+  d.className = "p " + kelas;
+
+  $("chat").appendChild(d);
+
+  return d;
+
+}
+
+// ==================================
+// EFEK SUARA
+// ==================================
+
+let audio;
+
+function nada(f, d = .04, v = .08, tipe = "sine") {
+
+  if (!audio || $("chat").dataset.video == "1") return;
+
+  const o = audio.createOscillator();
+
+  const g = audio.createGain();
+
+  const t = audio.currentTime;
+
+  o.type = tipe;
+
+  o.frequency.value = f;
+
+  g.gain.setValueAtTime(v, t);
+
+  g.gain.exponentialRampToValueAtTime(
+    .001,
+    t + d
+  );
+
+  o.connect(g).connect(audio.destination);
+
+  o.start();
+
+  o.stop(t + d);
+
+}
+
+function tuk() {
+
+  if (!audio || $("chat").dataset.video == "1") return;
+
+  const n = Math.floor(audio.sampleRate * .025);
+
+  const buf = audio.createBuffer(
+    1,
+    n,
+    audio.sampleRate
+  );
+
+  const d = buf.getChannelData(0);
+
+  for (let i = 0; i < n; i++) {
+
+    d[i] = (Math.random() * 2 - 1) *
+      Math.pow(1 - i / n, 4);
+
+  }
+
+  const src = audio.createBufferSource();
+
+  const f = audio.createBiquadFilter();
+
+  const g = audio.createGain();
+
+  src.buffer = buf;
+
+  f.type = "bandpass";
+
+  f.frequency.value = 1800 + Math.random() * 800;
+
+  g.gain.value = .35;
+
+  src.connect(f).connect(g).connect(audio.destination);
+
+  src.start();
+
+}
+
+// ==================================
+// EFEK MENGETIK
+// ==================================
+
+async function ketik() {
+
+  for (let n = 0; n < 10; n++) {
+
+    tuk();
+
+    await jeda(90 + Math.random() * 90);
+
+  }
+
+}
+
+// ==================================
+// TOMBOL BALASAN
+// ==================================
+
+const tombol = pilihan => new Promise(r => {
+
+  pilihan.forEach(t => {
+
+    const b = document.createElement("button");
+
+    b.textContent = t;
+
+    b.onclick = () => {
+
+      $("lagu").play().catch(() => {});
+
+      $("pilihan").textContent = "";
+
+      r(t);
+
+    };
+
+    $("pilihan").appendChild(b);
+
+  });
+
+});
+
+// ==================================
+// MENJALANKAN CHAT
+// ==================================
+
+async function mulai() {
+
+  // Menunggu notifikasi dibuka
+
+  await new Promise(r => {
+
+    $("notif").onclick = r;
+
+  });
+
+  // Menghilangkan layar pembuka
+
+  $("awal").remove();
+
+  // Memulai musik
+
+  $("lagu").volume = .3;
+
+  $("lagu").play().catch(() => {});
+
+  // Memulai audio effect
+
+  const AudioContext =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (AudioContext) {
+
+    audio = new AudioContext();
+
+    if (audio.state === "suspended") {
+      audio.resume();
+    }
+
+  }
+
+  // Menampilkan pesan satu per satu
+
+  for (const a of ALUR) {
+
+    // Jika ada pertanyaan
+
+    if (a.tanya) {
+
+      const d = balon("saya");
+
+      d.textContent = await tombol(a.tanya);
+
+      nada(500, .12, .2);
+
+      bawah();
+
+      await jeda(600);
+
+      continue;
+
+    }
+
+    // Bubble mengetik
+
+    const d = balon();
+
+    d.textContent = "sedang mengetik...";
+
+    bawah();
+
+    await ketik();
+
+    nada(784, .12, .15);
+
+    setTimeout(() => {
+
+      nada(1047, .25, .15);
+
+    }, 110);
+
+    // Jika pesan berupa teks
+
+    if (a.teks) {
+
+      d.textContent = a.teks;
+
+    }
+
+    // Jika pesan berupa foto atau video
+
+    else {
+
+      const m = document.createElement(
+        a.video ? "video" : "img"
+      );
+
+      d.textContent = "";
+
+      d.appendChild(m);
+
+      m.onload = m.onloadeddata = bawah;
+
+      m.onerror = () => {
+
+        d.textContent =
+          `(File ${a.foto || a.video} belum ada)`;
+
+      };
+
+      // Pengaturan video
+
+      if (a.video) {
+
+        m.controls = true;
+
+        m.playsInline = true;
+
+        m.onplay = () => {
+
+          $("lagu").pause();
+
+          $("chat").dataset.video = "1";
+
+        };
+
+        m.onpause = () => {
+
+          $("lagu").play().catch(() => {});
+
+          $("chat").dataset.video = "";
+
+        };
+
+        m.onended = () => {
+
+          $("chat").dataset.video = "";
+
+          $("lagu").play().catch(() => {});
+
+        };
+
+      }
+
+      m.src = a.foto || a.video;
+
+      if (a.video) {
+
+        await tombol([
+          "Sudah aku tonton 🥹"
+        ]);
+
+      }
+
+    }
+
+    bawah();
+
+    await jeda(900);
+
+  }
+
+}
+
 mulai();
+
 </script>
+
 </body>
 </html>
