@@ -4,17 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1 pesan baru ❤️</title>
+<title>1 Pesan Baru ❤️</title>
 
 <style>
 
 /* =================================
-   RESET DAN BODY
+   RESET
 ================================= */
 
 * {
   box-sizing: border-box;
   margin: 0;
+  padding: 0;
 }
 
 html, body {
@@ -30,7 +31,8 @@ body {
 }
 
 /* =================================
-   WALLPAPER TETAP DIAM
+   WALLPAPER FIXED
+   TIDAK IKUT SCROLL
 ================================= */
 
 #wallpaper {
@@ -86,7 +88,7 @@ header {
 
 /* =================================
    AREA CHAT
-   SCROLL KHUSUS PERCAKAPAN
+   SCROLL HANYA PADA CHAT
 ================================= */
 
 #chat {
@@ -148,6 +150,8 @@ header {
   animation: muncul .3s ease;
 
   box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+
+  flex-shrink: 0;
 }
 
 /* Bubble jawaban */
@@ -184,10 +188,12 @@ header {
 
 .p video {
   background: #000;
+  max-height: 65vh;
 }
 
 /* =================================
-   PILIHAN JAWABAN
+   AREA PILIHAN
+   TRANSPARAN TANPA KOTAK PUTIH
 ================================= */
 
 #pilihan {
@@ -199,13 +205,15 @@ header {
 
   min-height: 85px;
 
-  background: #fff;
+  /* Background sepenuhnya transparan */
+  background: transparent;
 
   padding: 12px 8px;
 
-  z-index: 20;
+  /* Hilangkan bayangan putih */
+  box-shadow: none;
 
-  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+  z-index: 20;
 
   display: flex;
 
@@ -219,7 +227,7 @@ header {
 }
 
 /* =================================
-   TOMBOL
+   TOMBOL JAWABAN
 ================================= */
 
 button {
@@ -354,7 +362,7 @@ button:active {
 }
 
 /* =================================
-   SAFE AREA HP
+   SAFE AREA
 ================================= */
 
 @supports (padding-bottom: env(safe-area-inset-bottom)) {
@@ -406,19 +414,19 @@ button:active {
 <header id="nama"></header>
 
 <!-- =================================
-     AREA PERCAKAPAN
+     AREA CHAT
 ================================= -->
 
 <main id="chat"></main>
 
 <!-- =================================
-     TOMBOL JAWABAN
+     PILIHAN JAWABAN
 ================================= -->
 
 <div id="pilihan"></div>
 
 <!-- =================================
-     MUSIK
+     MUSIK CLOUD 9
 ================================= -->
 
 <audio id="lagu" src="cloud9.mp3" loop></audio>
@@ -499,8 +507,7 @@ const jeda = ms => new Promise(
 
 
 /* =================================
-   SCROLL AREA CHAT
-   BUKAN WINDOW
+   SCROLL KHUSUS AREA CHAT
 ================================= */
 
 const bawah = () => {
@@ -516,7 +523,7 @@ const bawah = () => {
 
 
 /* =================================
-   MEMBUAT BUBBLE
+   MEMBUAT BUBBLE CHAT
 ================================= */
 
 function balon(kelas = "") {
@@ -576,7 +583,7 @@ function nada(
 
 
 /* =================================
-   SUARA KETIK
+   SUARA MENGETIK
 ================================= */
 
 function tuk() {
@@ -679,7 +686,7 @@ const tombol = pilihan => new Promise(r => {
 
 async function mulai() {
 
-  // Tunggu tombol notifikasi
+  // Tunggu notifikasi dibuka
 
   await new Promise(r => {
 
@@ -697,7 +704,7 @@ async function mulai() {
 
   $("lagu").play().catch(() => {});
 
-  // Aktifkan audio context
+  // Aktifkan Audio Context
 
   const AudioContext =
     window.AudioContext || window.webkitAudioContext;
@@ -707,9 +714,7 @@ async function mulai() {
     audio = new AudioContext();
 
     if (audio.state === "suspended") {
-
       audio.resume();
-
     }
 
   }
@@ -815,9 +820,7 @@ async function mulai() {
           $("chat").dataset.video = "";
 
           if (!m.ended) {
-
             $("lagu").play().catch(() => {});
-
           }
 
         };
@@ -831,9 +834,7 @@ async function mulai() {
         };
 
         m.onloadedmetadata = () => {
-
           bawah();
-
         };
 
       }
