@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1 Pesan Baru ❤️</title>
+<meta name="theme-color" content="#8d2f55">
+<title>Birthday 20 Zifa ❤️</title>
 
 <style>
 
@@ -31,14 +32,12 @@ body {
 }
 
 /* =================================
-   WALLPAPER FIXED
-   TIDAK IKUT SCROLL
+   WALLPAPER TETAP
 ================================= */
 
 #wallpaper {
   position: fixed;
   inset: 0;
-
   width: 100%;
   height: 100%;
 
@@ -47,8 +46,8 @@ body {
 
   background-image:
     linear-gradient(
-      rgba(0, 0, 0, 0.30),
-      rgba(0, 0, 0, 0.30)
+      rgba(0,0,0,.30),
+      rgba(0,0,0,.30)
     ),
     url("wallpaper.jpeg");
 
@@ -58,22 +57,21 @@ body {
 }
 
 /* =================================
-   HEADER BACHIAR
+   HEADER CHAT
 ================================= */
 
 header {
   position: fixed;
-
   top: 0;
   left: 0;
   right: 0;
 
   height: 60px;
 
+  padding: 0 16px;
+
   background: #8d2f55;
   color: white;
-
-  padding: 0 16px;
 
   font-size: 18px;
   font-weight: 700;
@@ -83,12 +81,11 @@ header {
 
   z-index: 10;
 
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
 }
 
 /* =================================
    AREA CHAT
-   SCROLL HANYA PADA CHAT
 ================================= */
 
 #chat {
@@ -109,14 +106,12 @@ header {
 
   display: flex;
   flex-direction: column;
-
   gap: 10px;
 
   overflow-y: auto;
   overflow-x: hidden;
 
   overscroll-behavior: contain;
-
   -webkit-overflow-scrolling: touch;
 
   scroll-behavior: smooth;
@@ -133,8 +128,7 @@ header {
 .p {
   align-self: flex-start;
 
-  background: rgba(255,255,255,0.97);
-
+  background: rgba(255,255,255,.97);
   color: #1d1b1a;
 
   padding: 10px 14px;
@@ -144,22 +138,19 @@ header {
   max-width: 82%;
 
   line-height: 1.5;
-
   overflow-wrap: anywhere;
 
   animation: muncul .3s ease;
 
-  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
 
   flex-shrink: 0;
 }
 
-/* Bubble jawaban */
-
 .saya {
   align-self: flex-end;
 
-  background: rgba(255,211,224,0.98);
+  background: rgba(255,211,224,.98);
 
   color: #1d1b1a;
 
@@ -175,14 +166,12 @@ header {
   display: block;
 
   width: 100%;
-
   max-width: 300px;
   min-width: 220px;
 
   height: auto;
 
   border-radius: 10px;
-
   margin-top: 3px;
 }
 
@@ -192,8 +181,7 @@ header {
 }
 
 /* =================================
-   AREA PILIHAN
-   TRANSPARAN TANPA KOTAK PUTIH
+   PILIHAN JAWABAN
 ================================= */
 
 #pilihan {
@@ -205,46 +193,39 @@ header {
 
   min-height: 85px;
 
-  /* Background sepenuhnya transparan */
   background: transparent;
 
   padding: 12px 8px;
 
-  /* Hilangkan bayangan putih */
   box-shadow: none;
 
-  z-index: 20;
-
   display: flex;
-
   flex-wrap: wrap;
 
   justify-content: center;
-
   align-items: center;
 
   gap: 6px;
+
+  z-index: 20;
 }
 
 /* =================================
-   TOMBOL JAWABAN
+   TOMBOL
 ================================= */
 
 button {
   border: none;
-
   border-radius: 99px;
 
   padding: 11px 18px;
 
   background: #8d2f55;
-
   color: white;
 
   font-size: .95rem;
 
   cursor: pointer;
-
   transition: transform .15s;
 }
 
@@ -253,12 +234,11 @@ button:active {
 }
 
 /* =================================
-   LAYAR PEMBUKA
+   LAYAR NOTIFIKASI PEMBUKA
 ================================= */
 
 #awal {
   position: fixed;
-
   inset: 0;
 
   z-index: 30;
@@ -272,11 +252,9 @@ button:active {
   color: white;
 
   display: flex;
-
   flex-direction: column;
 
   align-items: center;
-
   justify-content: center;
 
   gap: 40px;
@@ -284,15 +262,13 @@ button:active {
   padding: 24px;
 }
 
-#jam {
+#jamPembuka {
   font-size: 4rem;
-
   font-weight: 300;
 }
 
 #notif {
   background: white;
-
   color: #1d1b1a;
 
   border-radius: 18px;
@@ -300,14 +276,120 @@ button:active {
   padding: 16px;
 
   width: 100%;
-
   max-width: 340px;
 
   text-align: left;
-
   line-height: 1.5;
 
   animation: muncul .6s, goyang 2s 1s infinite;
+}
+
+/* =================================
+   COUNTDOWN SCREEN
+================================= */
+
+#countdown {
+  position: fixed;
+  inset: 0;
+
+  z-index: 100;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  padding: 25px;
+
+  text-align: center;
+  color: white;
+
+  background:
+    linear-gradient(
+      160deg,
+      rgba(45,15,43,.97),
+      rgba(141,47,85,.97)
+    );
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+#countdown .heart {
+  font-size: 48px;
+  margin-bottom: 15px;
+
+  animation: detak 1.5s infinite;
+}
+
+#countdown h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+#countdown .subjudul {
+  font-size: 14px;
+  color: #f7dce8;
+
+  line-height: 1.7;
+
+  max-width: 310px;
+  margin-bottom: 28px;
+}
+
+#timer {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 9px;
+
+  width: 100%;
+  max-width: 360px;
+}
+
+.time-box {
+  flex: 1;
+  min-width: 0;
+
+  padding: 15px 5px;
+
+  border-radius: 14px;
+
+  background: rgba(255,255,255,.15);
+
+  border: 1px solid rgba(255,255,255,.2);
+
+  backdrop-filter: blur(5px);
+}
+
+.time-box span {
+  display: block;
+
+  font-size: 28px;
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.time-box small {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+#countdown .tanggal {
+  margin-top: 28px;
+
+  font-size: 13px;
+  color: #f7dce8;
+}
+
+#countdown .footer {
+  margin-top: 10px;
+
+  font-size: 12px;
+  color: rgba(255,255,255,.75);
 }
 
 /* =================================
@@ -315,7 +397,6 @@ button:active {
 ================================= */
 
 @keyframes muncul {
-
   from {
     opacity: 0;
     transform: translateY(12px);
@@ -325,11 +406,9 @@ button:active {
     opacity: 1;
     transform: translateY(0);
   }
-
 }
 
 @keyframes goyang {
-
   0%, 80%, 100% {
     transform: none;
   }
@@ -341,7 +420,16 @@ button:active {
   90% {
     transform: translateX(6px);
   }
+}
 
+@keyframes detak {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
 }
 
 /* =================================
@@ -357,6 +445,14 @@ button:active {
   #chat {
     padding-left: 12px;
     padding-right: 12px;
+  }
+
+  #countdown h1 {
+    font-size: 25px;
+  }
+
+  .time-box span {
+    font-size: 25px;
   }
 
 }
@@ -387,13 +483,66 @@ button:active {
 
 <div id="wallpaper"></div>
 
+
 <!-- =================================
-     LAYAR PEMBUKA
+     COUNTDOWN
+================================= -->
+
+<div id="countdown">
+
+  <div class="heart">❤️</div>
+
+  <h1>For My Zifa</h1>
+
+  <p class="subjudul">
+    Ada sesuatu yang spesial buat kamu.
+    Tunggu sebentar ya, sayang 🥺
+    <br>
+    Aku sudah menyiapkan sesuatu untukmu.
+  </p>
+
+  <div id="timer">
+
+    <div class="time-box">
+      <span id="hari">00</span>
+      <small>HARI</small>
+    </div>
+
+    <div class="time-box">
+      <span id="jamCountdown">00</span>
+      <small>JAM</small>
+    </div>
+
+    <div class="time-box">
+      <span id="menit">00</span>
+      <small>MENIT</small>
+    </div>
+
+    <div class="time-box">
+      <span id="detik">00</span>
+      <small>DETIK</small>
+    </div>
+
+  </div>
+
+  <p class="tanggal">
+    22 JANUARI 2027 · 00.00 WIB
+  </p>
+
+  <p class="footer">
+    ♡ Counting down to our special moment ♡
+  </p>
+
+</div>
+
+
+<!-- =================================
+     LAYAR NOTIFIKASI
 ================================= -->
 
 <div id="awal">
 
-  <div id="jam"></div>
+  <div id="jamPembuka"></div>
 
   <button id="notif">
 
@@ -407,11 +556,13 @@ button:active {
 
 </div>
 
+
 <!-- =================================
-     HEADER
+     HEADER CHAT
 ================================= -->
 
 <header id="nama"></header>
+
 
 <!-- =================================
      AREA CHAT
@@ -419,11 +570,13 @@ button:active {
 
 <main id="chat"></main>
 
+
 <!-- =================================
      PILIHAN JAWABAN
 ================================= -->
 
 <div id="pilihan"></div>
+
 
 <!-- =================================
      MUSIK CLOUD 9
@@ -431,13 +584,26 @@ button:active {
 
 <audio id="lagu" src="cloud9.mp3" loop></audio>
 
+
 <script>
 
 /* =================================
-   PENGATURAN PESAN
+   PENGATURAN WEBSITE
 ================================= */
 
 const PENGIRIM = "Bachtiar ❤️";
+
+// WAKTU PEMBUKAAN
+// 22 Januari 2027 pukul 00.00 WIB
+
+const WAKTU_BUKA = new Date(
+  "2027-01-1T00:00:00+07:00"
+).getTime();
+
+
+/* =================================
+   ALUR CHAT
+================================= */
 
 const ALUR = [
 
@@ -489,25 +655,112 @@ const ALUR = [
 
 const $ = id => document.getElementById(id);
 
-$("nama").textContent = PENGIRIM;
-
-$("dari").textContent = PENGIRIM;
-
-$("jam").textContent = new Date().toLocaleTimeString(
-  "id-ID",
-  {
-    hour: "2-digit",
-    minute: "2-digit"
-  }
-);
-
 const jeda = ms => new Promise(
   r => setTimeout(r, ms)
 );
 
 
 /* =================================
-   SCROLL KHUSUS AREA CHAT
+   IDENTITAS
+================================= */
+
+$("nama").textContent = PENGIRIM;
+
+$("dari").textContent = PENGIRIM;
+
+
+/* =================================
+   JAM NOTIFIKASI
+================================= */
+
+function updateJamPembuka() {
+
+  $("jamPembuka").textContent =
+    new Date().toLocaleTimeString(
+      "id-ID",
+      {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+        timeZone: "Asia/Jakarta"
+      }
+    );
+
+}
+
+updateJamPembuka();
+
+setInterval(updateJamPembuka, 1000);
+
+
+/* =================================
+   COUNTDOWN
+================================= */
+
+let intervalCountdown;
+
+function updateCountdown() {
+
+  const sekarang = Date.now();
+
+  const selisih = WAKTU_BUKA - sekarang;
+
+  // Jika waktu sudah tiba
+
+  if (selisih <= 0) {
+
+    $("countdown").remove();
+
+    clearInterval(intervalCountdown);
+
+    return;
+
+  }
+
+  const hari = Math.floor(
+    selisih / (1000 * 60 * 60 * 24)
+  );
+
+  const jam = Math.floor(
+    (selisih / (1000 * 60 * 60)) % 24
+  );
+
+  const menit = Math.floor(
+    (selisih / (1000 * 60)) % 60
+  );
+
+  const detik = Math.floor(
+    (selisih / 1000) % 60
+  );
+
+  $("hari").textContent =
+    String(hari).padStart(2, "0");
+
+  $("jamCountdown").textContent =
+    String(jam).padStart(2, "0");
+
+  $("menit").textContent =
+    String(menit).padStart(2, "0");
+
+  $("detik").textContent =
+    String(detik).padStart(2, "0");
+
+}
+
+// Periksa langsung saat website dibuka
+
+updateCountdown();
+
+// Perbarui setiap detik
+
+intervalCountdown = setInterval(
+  updateCountdown,
+  1000
+);
+
+
+/* =================================
+   SCROLL KHUSUS CHAT
 ================================= */
 
 const bawah = () => {
@@ -592,7 +845,9 @@ function tuk() {
     return;
   }
 
-  const n = Math.floor(audio.sampleRate * .025);
+  const n = Math.floor(
+    audio.sampleRate * .025
+  );
 
   const buf = audio.createBuffer(
     1,
@@ -619,7 +874,8 @@ function tuk() {
 
   f.type = "bandpass";
 
-  f.frequency.value = 1800 + Math.random() * 800;
+  f.frequency.value =
+    1800 + Math.random() * 800;
 
   g.gain.value = .35;
 
@@ -640,7 +896,9 @@ async function ketik() {
 
     tuk();
 
-    await jeda(90 + Math.random() * 90);
+    await jeda(
+      90 + Math.random() * 90
+    );
 
   }
 
@@ -686,7 +944,7 @@ const tombol = pilihan => new Promise(r => {
 
 async function mulai() {
 
-  // Tunggu notifikasi dibuka
+  // Tunggu notifikasi ditekan
 
   await new Promise(r => {
 
@@ -698,28 +956,31 @@ async function mulai() {
 
   $("awal").remove();
 
-  // Mulai musik
+  // Mulai musik Cloud 9
 
   $("lagu").volume = .3;
 
   $("lagu").play().catch(() => {});
 
-  // Aktifkan Audio Context
+  // Aktifkan audio context
 
   const AudioContext =
-    window.AudioContext || window.webkitAudioContext;
+    window.AudioContext ||
+    window.webkitAudioContext;
 
   if (AudioContext) {
 
     audio = new AudioContext();
 
     if (audio.state === "suspended") {
+
       audio.resume();
+
     }
 
   }
 
-  // Jalankan semua pesan
+  // Jalankan seluruh percakapan
 
   for (const a of ALUR) {
 
@@ -794,7 +1055,9 @@ async function mulai() {
         m.alt = "Foto kenangan kita";
 
         m.onload = () => {
+
           bawah();
+
         };
 
       }
@@ -820,7 +1083,9 @@ async function mulai() {
           $("chat").dataset.video = "";
 
           if (!m.ended) {
+
             $("lagu").play().catch(() => {});
+
           }
 
         };
@@ -834,7 +1099,9 @@ async function mulai() {
         };
 
         m.onloadedmetadata = () => {
+
           bawah();
+
         };
 
       }
@@ -859,7 +1126,7 @@ async function mulai() {
     }
 
     /* =========================
-       SCROLL KE PESAN TERBARU
+       SCROLL PESAN TERBARU
     ========================= */
 
     bawah();
@@ -872,8 +1139,11 @@ async function mulai() {
 
 
 /* =================================
-   JALANKAN PROGRAM
+   JALANKAN SISTEM CHAT
 ================================= */
+
+// Layar notifikasi sudah siap di belakang
+// countdown dan akan muncul saat waktunya tiba.
 
 mulai();
 
